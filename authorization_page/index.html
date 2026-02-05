@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=0.0" />
+    <title>ODYSSSEY - Authentication</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="stars" id="stars"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <img src="./assets/Logo.png" alt="ODYSSEY Logo" />
+      </div>
+      <a href="../main_page/index.html" class="back-link">Back to home</a>
+    </header>
+
+    <!-- Main Auth Container -->
+    <div class="auth-container">
+      <div class="auth-wrapper">
+        <!-- Left Side - Visual -->
+        <div class="auth-visual">
+          <div class="orbit-ring orbit-ring-1">
+            <div class="orbit-dot"></div>
+          </div>
+          <div class="orbit-ring orbit-ring-2">
+            <div class="orbit-dot"></div>
+          </div>
+          <div class="orbit-ring orbit-ring-3">
+            <div class="orbit-dot"></div>
+          </div>
+
+          <div class="astronaut-container">
+            <img
+              src="./assets/pngtree_white-space-day-3d-astronaut-space-scene-character-elements_21493862.png"
+              alt="Astronaut"
+              class="astronaut-float"
+            />
+          </div>
+
+          <div class="stat-card stat-card-1">
+            <div class="stat-icon">🚀</div>
+            <div class="stat-info">
+              <h4>Missions</h4>
+              <p>2,847</p>
+            </div>
+          </div>
+
+          <div class="stat-card stat-card-2">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <h4>Explorers</h4>
+              <p>12.5K</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side - Form -->
+        <div class="auth-form-section">
+          <div class="auth-header">
+            <h1>Welcome to the Cosmos</h1>
+            <p>
+              Join our community of space enthusiasts and begin your journey
+              among the stars.
+            </p>
+          </div>
+
+          <!-- Tabs -->
+          <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchTab('signin')">
+              Sign In
+            </button>
+            <button class="auth-tab" onclick="switchTab('signup')">
+              Sign Up
+            </button>
+          </div>
+
+          <!-- Sign In Form -->
+          <form
+            id="signin-form"
+            class="auth-form active"
+            onsubmit="handleAuth(event, 'signin')"
+          >
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input
+                type="email"
+                class="form-input"
+                placeholder="astronaut@odyssey.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-input"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+
+            <div class="form-options">
+              <label class="remember-me">
+                <input type="checkbox" />
+                <span>Remember me</span>
+              </label>
+              <a href="#" class="forgot-password">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn-primary">Launch Into Space</button>
+          </form>
+
+          <!-- Sign Up Form -->
+          <form
+            id="signup-form"
+            class="auth-form"
+            onsubmit="handleAuth(event, 'signup')"
+          >
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="Commander Shepard"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input
+                type="email"
+                class="form-input"
+                placeholder="astronaut@odyssey.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-input"
+                placeholder="Create a strong password"
+                required
+                oninput="checkStrength(this)"
+              />
+              <div class="password-strength" id="strength-bar">
+                <div class="strength-bar"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary">Begin Expedition</button>
+
+            <p class="terms">
+              By signing up, you agree to our
+              <a href="#">Terms of Service</a> and
+              <a href="#">Privacy Policy</a>
+            </p>
+          </form>
+
+          <div class="divider">
+            <span>or continue with</span>
+          </div>
+
+          <div class="social-login">
+            <button class="btn-social" onclick="socialAuth('google')">
+              <img
+                src="./assets/Google.png"
+                alt="Google Logo"
+                class="google-logo"
+              />
+              Google
+            </button>
+            <button class="btn-social" onclick="socialAuth('github')">
+              <img
+                src="./assets/Github.png"
+                alt="GitHub Logo"
+                class="github-logo"
+              />
+              GitHub
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
