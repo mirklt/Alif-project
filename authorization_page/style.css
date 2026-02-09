@@ -518,6 +518,12 @@ body {
   gap: 8px;
 }
 
+.btn-social img {
+  width: 25px;
+  height: auto;
+  border-radius: 50%;
+}
+
 .btn-social:hover {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.2);
